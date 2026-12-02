@@ -1,47 +1,58 @@
-# Medexs UK 0.271
+# Medexs UK 0.272
 
-Offline Android tablet tools for UCV re-verification, AHU service, pressure testing, equipment records and CAD viewing.
+Offline Android tablet tools for UCV re-verification, AHU service, pressure testing, shared jobs, equipment records and CAD viewing.
 
-[Download the APK](https://github.com/DangerousKitty666/Medexs/releases/download/v0.271/Medexs-0.271.apk) · [Release assets and Android Studio project](https://github.com/DangerousKitty666/Medexs/releases/tag/v0.271)
+[Download the installable APK](https://github.com/DangerousKitty666/Medexs/releases/download/v0.272/Medexs-0.272.apk) · [Release and Android Studio project](https://github.com/DangerousKitty666/Medexs/releases/tag/v0.272)
 
-## Job recording and handover
+## Changes in this update
 
-- Select multiple engineers and record a service start/end date. Instrument calibration is checked across the complete date range.
-- Choose both theatre-suite and AHU/plantroom surveys in the same job. Each has separate answers, scoring and PDF sections.
-- Job scope controls filter replacement, AHU cleaning, balancing, ductwork testing, noise, 1 m/2 m velocity and entrainment sections. Per-section report-inclusion switches have been removed.
-- The Medexs logo returns home. List-add buttons are below their lists. Jobs still open for viewing, with an explicit Edit action.
-- Finish a reviewed job from Review & report. Active and completed jobs have separate home sections; either can be synchronised and continued by another engineer.
+- Reviewed the app in portrait and landscape. Form spacing, inputs, buttons and dropdowns now use shared styling. Menus open within the app, with a search field for longer lists. The Android touch-release behaviour has been checked so opening a dropdown does not immediately dismiss it.
+- Service engineers are selected in a dropdown with checkboxes. Add a custom engineer by name; it is selected immediately and remains available on the tablet. Engineers recorded in synced jobs also appear in the available list.
+- Removed the named example hospital/report from entrainment guidance and generated report text. Paired challenge positions, zones, limits and editable test points remain.
+- Wider, larger 1 m/2 m number pad. Grid and keypad inputs do not invoke the Android keyboard. Previous/Next keep the reading sequence; entering a new value after selecting a cell replaces its old value. A physical keyboard is supported too.
+- Job tiles open the saved job for viewing. Both View job and Edit job buttons remain visible. Pending sync is orange, synced is green, and conflicts are red. PDFs remain listed under Service jobs and are no longer repeated on the Sync screen.
 
-## Canopy tests
+## Room system layout
 
-- Canopy configuration is in System description. Custom rectangular dimensions are centred on the fixed 280 mm grid. There is no mat-layout selector.
-- A square is included when at least **20%** of its area is inside the footprint; smaller overlaps are excluded. The app and PDF identify included squares. The supplied mat covers 3.36 × 3.36 m; layouts outside that coverage or unable to contain the minimum inner zone need engineer assessment before final issue.
-- Square velocity grids, a right-hand keypad, Previous/Next navigation, start/end temperatures and prominent warnings for values above 2 m/s. High readings require a verification note for final issue. Quadrant results use the actual included cells.
-- Entrainment uses the Conquest TH5 pattern: eight outer readings, four inner readings and a centre reading, with paired challenge locations and target percentages. Suggested points adapt to the canopy; existing readings are retained. Points can be placed on grid lines/intersections and rows added, moved or deleted.
-- The requested 20% inclusion rule is documented as a project rule, distinct from the 80% wording in HTM 03-01 Part A §12.53. The engineer reviews geometry, conditions and acceptance before final issue.
+The system builder now includes eight editable starting layouts based on **HTM 03-01 Part A, Appendix 7**. Cases 1–4 represent the current standard arrangements; cases 5–8 are clearly labelled historical examples for existing-system evaluation. Historical room volumes are left blank for site measurement.
 
-## System, balancing and equipment
+Add or duplicate rooms, move and resize blocks, connect two rooms, choose doors/pressure stabilisers/transfer grilles/ducts/open passages, set airflow direction and record design transfer flow. Select a room to edit its name, volume, physical dimensions, nominal pressure, air-change target and primary supply/extract design figures. There are zoom, expand, undo and redo controls. The schematic block size is separate from measured room dimensions.
 
-- Select standard rooms or add custom rooms once; the same list is used in balancing and the system builder.
-- Arrange room blocks, connect doors, ducts, transfer paths and pressure stabilisers, and indicate air direction. Linked differential pressures derive room pressures from a selected reference; missing links and inconsistent loops are identified.
-- Confirm all doors closed before entering balancing measurements. Supply/extract totals appear at the bottom, and both operating-mode pressure calculations update independently.
-- Rectangular/circular pitot traverse tables include editable point positions, equal-area point generation, density/coefficient, point velocities and volume flow. Flow uses the mean of individual velocities, not the square root of averaged pressures. Confirm the measurement method for the site.
-- Compact noise rows and editable/deletable calibration history. Existing job instrument snapshots remain unchanged when the register changes.
-- PDFs use the existing Medexs report styling and show the selected scope, dates, engineers, survey assessments, system/pressure information and test results.
-- The PDF viewer recognises document orientation, offers left/right rotation and a device-orientation option, and retains search, scrolling, pinch zoom and the 90% dimmer.
+The room budget shows incoming/outgoing transfers, the flow needed for the entered air-change target, minimum primary flow for that target, and the unallocated balance of entered flows. Door-protection requirements still need engineering assessment. These figures are design guidance, not a compliance certificate or a calculation of leakage from pressure.
 
-## Company sync
+The same room IDs are used in balancing and differential-pressure measurements. Measured room pressures remain derived from signed differences relative to a chosen zero-pressure reference; they are separate from nominal design pressures. The PDF includes the layout, room schedule, connections and measured pressure information.
 
-Press Sync to share **active and completed jobs**, original job photos/captions and recorded instrument details through the company's **Medexs UK Android App / Jobs** folder. Equipment continues to use **Equipment register**. Sign in with the company Microsoft account on each tablet. Update all participating tablets to 0.271 for job handover.
+## Duct traverse record
 
-Concurrent offline changes are preserved for explicit review; no automatic last-writer overwrite is used. Deletions are shared on the next Sync. Earlier cloud revisions remain stored. Generated PDFs remain local and can be regenerated from a downloaded job; existing shared PDFs are left in place.
+- Rectangular and circular cross-section diagrams show numbered test positions. Select a point to find its reading.
+- Direct velocity entry in m/s, matching a handwritten traverse sheet, or pitot velocity-pressure entry in Pa.
+- Rectangular row/column grids with row totals, mean velocity, duct area, flow in m³/s, l/s and m³/h, and comparison with entered design flow.
+- Editable grid size and circular equal-area rings sampled on perpendicular diameters. Confirm point layout and test-plane suitability for the site. Changing an existing recorded grid requires confirmation.
+- Pitot calculations continue to average individual point velocities, rather than taking the square root of average pressure. Missing readings do not become zero.
+- The generated PDF includes the cross-section diagram and readings. Existing pitot records remain supported.
 
-The real company Jobs folder was verified on 1 December 2026, including upload, download and completion-update checks. The fictional test file was removed. Cross-tablet merge/conflict behaviour was tested with two isolated stores using the production Android sync engine and a simulated cloud.
+## HTM review
 
-## Installation, storage and verification
+The supplied HTM was reviewed for the eight room arrangements and theatre testing conditions. Velocity and entrainment sections now include concise setup guidance and records for the diffuser, doors, lights and test-area checks. Velocity recording includes averaging interval, halfway temperature/humidity and theatre-panel/setup notes. Design values in starting layouts require review against actual room volumes and door protection; UCV primary fresh air is distinguished from recirculated canopy air.
 
-Android 8.0+, version 0.271, build 12, existing signing certificate. Install over the existing app to keep records; uninstalling removes private data and sign-in state. PDFs normally copy to **Internal storage / Download / Medexs / Reports** on Android 10+, with a private app copy. Save a copy supports another chosen location.
+The previously requested **at least 20% footprint overlap** rule is retained. There is no mat-layout chooser. The app/report continue to identify it as the project rule, distinct from the 80% wording in HTM Part A §12.53. Existing canopy limits, acceptance thresholds, scope controls and engineer review remain in place.
 
-Download **Medexs-0.271-Android-Studio.zip** for the complete project. GitHub's automatic Source code archives contain repository documentation only. Signing keys, local settings, credentials and user job records are excluded. Java 17/21 and Android SDK 35.
+## Sync and storage
 
-Browser checks cover scope, survey combinations, 20% boundary cases, date-range calibration, final issue/completion, keypad navigation, custom-canopy entrainment, pressure calculations, pitot flow and read-only views. Android 13 emulator checks cover both CAD viewers, files, measurement menus, repeated reopen/rotation, all report templates, final PDF generation, portrait/landscape recognition and manual PDF rotation. Generated PDF content and rendered layouts were inspected. Assembly and lint pass with zero lint errors. The known Windows Java archive-close error occurs after compilation; fresh compiled classes were verified, assembled and tested in the installed APK. Physical Samsung tablet acceptance remains to be checked on the device.
+Press Sync to share active and completed jobs, job photos/captions and recorded instrument details through **Medexs UK Android App / Jobs**. Equipment uses **Equipment register**. Sign in with the company Microsoft account on each tablet. Concurrent offline changes remain available for explicit conflict review. Generated PDFs stay local and can be regenerated from a downloaded job.
+
+PDF copies are normally saved to **Internal storage / Download / Medexs / Reports** on Android 10+, with an additional private app copy. “Save a copy” can export to another location. Sync does not upload the PDF list.
+
+## Installation and project
+
+Android 8.0 or newer. Version **0.272**, build **13**, using the existing signing certificate. Install over the current app to retain jobs, instruments, photos and sign-in state. Uninstalling removes private app data.
+
+Download **Medexs-0.272-Android-Studio.zip** for the complete project. GitHub's automatic Source code archives contain repository documentation only. Signing keys, credentials, local machine settings and real user job records are excluded. Java 17/21 and Android SDK 35 are used for development.
+
+## Verification
+
+Portrait/landscape browser checks cover all job sections, equipment views/editing, the reference library, home and sync screens. Functional checks cover custom engineer selection, readonly viewing, menus, layout movement/persistence/dimensions/undo, eight layout presets, duct calculations, geometry boundaries, survey combinations, calibration date range, final issue, completion and keypad navigation.
+
+The installed Android 13 emulator checks cover both CAD viewers with real test files, rotation and repeated reopening; the velocity keyboard suppression and dropdown touch interaction; generated reports; PDF orientation/rotation; and local storage. Generated PDF content and rendered pages are inspected. Android assembly and lint complete with zero lint errors. The Windows Java archive-close issue occurs after compilation; fresh classes are verified before assembly and testing of the installed APK.
+
+Physical Samsung tablet acceptance remains to be checked on the device. The company sync protocol and permissions are unchanged in this update; no new live company sign-in is required for these UI changes.
