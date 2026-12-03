@@ -1,32 +1,33 @@
-# Medexs UK 0.273
+# Medexs UK 0.274
 
-[Download APK](https://github.com/DangerousKitty666/Medexs/releases/download/v0.273/Medexs-0.273.apk) · [Release and Android Studio project](https://github.com/DangerousKitty666/Medexs/releases/tag/v0.273)
+[Download APK](https://github.com/DangerousKitty666/Medexs/releases/download/v0.274/Medexs-0.274.apk) · [Release and Android Studio project](https://github.com/DangerousKitty666/Medexs/releases/tag/v0.274)
 
 ## Changes
 
-- Fixed room dragging on Android: the touched tile stays in place in the page while moving, with pointer capture held until the gesture finishes. Added separate Move rooms and Pan canvas tools, larger resize targets, movement arrows, exact block coordinates/size, and Fit all. A cancelled drag restores its original position. Each completed drag is one undo step; selecting a tile preserves redo history. Expanded mode and inspector scroll position survive property edits.
-- The room builder appears only in System description. Balancing retains its supply, extract and differential-pressure tables and their shared room links.
-- 1 m and 2 m keypad navigation follows a snake route: A1 to A12, B12 to B1, C1 to C12, and so on. Smaller/custom canopies start at their first included row and alternate direction, skipping excluded cells. Previous reverses the same route. The keypad shows the next cell and position in the sequence; Android's keyboard remains hidden.
-- All test diagrams use the supplied 3.2 mat's A1-L12 labels. The DWG confirms 12 by 12 squares at 280 mm, giving a 3.36 m grid span. The 20% footprint inclusion rule remains. Existing readings and entrainment positions are relabelled by physical position without changing values, locations, zones or calculations. Generated PDFs use the same labels.
-- Removed Saved PDFs from each job's Review & report screen. Saved PDFs remain accessible on the Service jobs home screen.
-- Added separate colour-coded report progress: **Report in process** (blue), **Report complete** (green), and **Handed over** (purple). Select it in Review & report. It appears on the job tile and inside the job, independently of the orange/green sync badge. Completed and handed-over reports appear under Completed jobs. Finishing or handing over uses the existing review checks; reopening returns the report to in-process status.
+- Reworked spacing and controls throughout the job screens. Section navigation wraps, and wide tables adapt into labelled records when needed, without horizontal scrolling. Supply and extract terminals now use clear entry cards with compact operating-mode tables. Noise and other wide tables adapt to the available width.
+- The room list above the system builder is always expanded. Removed the HTM reference from the Design basis & room schedule guidance below the builder.
+- Room names, volumes, primary supply and extract design flows are shared by the room list, builder and balancing. The balancing summary compares measured terminal flow with the room's design flow. Room selection opens the same room in the builder; its inspector shows measured supply/extract totals. Signed differential-pressure readings continue to feed the layout.
+- Test instruments are selected within each test instead of Job details: 1 m, 2 m, entrainment, supply, extract, room pressure, ductwork, noise, filter checks and AHU pressure testing. Each selection keeps its own instrument/calibration snapshot. Required tests check calibration across the full service date range. PDFs show the instruments beside the relevant test.
+- Earlier job-wide instrument records are retained, with explicit buttons to assign those saved instruments to individual tests. Existing noise-meter assignments are retained. Instrument choices are not guessed for older jobs.
+- Added ALL summaries for supply and extract, following the terminal summaries in the supplied examples. Blank fields calculate the total of included terminals; an engineer can enter a separate overall design, previous or measured value and clear it to restore the calculated sum. ALL is never added again to room airflow or air-change totals. PDF summaries identify entered overall values.
 
 ## Install and shared jobs
 
-Android 8.0 or newer. Version **0.273**, build **14**, signed with the existing certificate. Install over the current app to keep records.
+Android 8.0 or newer. Version **0.274**, build **15**, signed with the existing certificate. Install over the current app to keep saved jobs and equipment. The in-app **Check for updates** button can download this release and open the Android installer.
 
-**Update all tablets sharing jobs to v0.273 before editing the new A1-L12 records.** Earlier app versions use the old cell names. Existing saved PDF files are not changed. Active/completed jobs, attachments and report status continue to use the existing company job sync; PDFs remain local.
+Update all tablets that share jobs to 0.274 so every engineer can use the new per-test instrument selections and ALL summaries. When editing an older job, assign its saved instruments to the appropriate tests before completing the report. Existing PDF files are unchanged.
 
-PDF storage: **Internal storage / Download / Medexs / Reports** on Android 10+, with a private app copy. Save a copy on the home screen exports to another location.
+PDF storage: **Internal storage / Download / Medexs / Reports** on Android 10+, with a private app copy. **Save a copy** on the home screen exports to another location. Company sync continues to share jobs and equipment; PDFs remain local.
 
-Use **Medexs-0.273-Android-Studio.zip** for the full project. GitHub's automatic Source code archives contain repository documentation only. Signing keys, credentials, local machine settings and real job data are excluded.
+Use **Medexs-0.274-Android-Studio.zip** for the complete project. GitHub's automatic Source code archives contain repository documentation only. Signing keys, credentials, local machine settings and real job data are excluded.
 
 ## Verification
 
-- Touch-input browser tests in portrait and landscape: dragging, resizing, panning, cancellation, undo/redo, precise movement, room connections, expanded view and saved positions.
-- Twelve combinations of canopy size and test height; complete Next/Previous traversal; A12 to B12 turns; excluded cells skipped. Legacy relabelling verified for every cell, preserving coordinates and results, and verified as safe to repeat.
-- Report status changes and persistence, completion checks, independent sync badges, and removal of the PDF list only from Review & report.
-- Installed signed APK on an Android 13 tablet emulator: real finger gestures, both orientations, keyboard suppression, reopening saved jobs, native status persistence and PDF generation. Generated 1 m, 2 m and entrainment PDF diagrams inspected.
-- Assembly completed; lint: zero errors, 11 existing warnings. The local Windows Java archive-close issue occurs after compilation; fresh class output was verified before final assembly and installed-APK testing.
+- Full app-screen visual review in tablet portrait and landscape, including job templates, equipment, home, library and sync. Tested screens have no horizontal form scrolling; balancing also checked at 600 px width.
+- Per-test instrument isolation, legacy assignment, full-date calibration checks, room design/volume/name links, pressure updates, ALL sums and manual overrides, incomplete readings, exclusion from totals, door interlock, read-only values and persistence.
+- Touch regression checks for room movement, resizing, panning, cancellation, undo/redo and saved geometry.
+- Signed APK installed over the existing version on an Android 13 tablet emulator. Both CAD viewers passed file loading, menus, rotation and repeated reopening. Room gestures, snake keypad entry, hidden system keyboard, saved-job reopening, status persistence and PDF viewer rotation passed.
+- Native UCV, AHU and positive/negative pressure PDFs generated and visually inspected, including per-test instruments and ALL summaries.
+- Release assembly and Android lint passed: zero errors, 11 existing warnings.
 
 Physical Samsung tablet acceptance remains to be checked on the device. Cloud permissions and the sync protocol are unchanged.
